@@ -6,18 +6,18 @@ High-performance multi-IP Squid proxy installer for **Ubuntu 24.04 (Squid 6.x)**
 - Auto-detects all global IPv4 addresses on the server (default up to 15 proxies, starting at port `6154`).
 - 1 dedicated port per outgoing IP (`tcp_outgoing_address`).
 - Dynamic interactive **Username & Password** prompt (or CLI/env override).
-- Browser-like **5-minute (`300s`) timeouts** (`forward_timeout`, `read_timeout`, `request_timeout`, `pconn_timeout`) for slow/busy API uploads.
+- Browser-like **5-minute (`300s`) timeouts** (`forward_timeout`, `read_timeout`, `request_timeout`, `pconn_timeout`) for slow/busy requests.
 - High concurrency (`NOFILE_LIMIT=65536`, `auth_param basic children 40`).
 - Zero disk logging & zero cache for maximum speed.
 
 ---
 
-## 1. Push Script to GitHub (From Local PC)
+## 1. Push Script to Your Git Repository
 
 ```bash
 git add multi-ip-squid-setup.sh PROXY_SETUP_README.md
-git commit -m "Add dynamic multi-ip squid setup script and README"
-git push origin optimize
+git commit -m "Add dynamic multi-ip squid proxy setup script"
+git push origin <BRANCH>
 ```
 
 ---
@@ -28,14 +28,14 @@ git push origin optimize
 
 **Public Repository:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/pakkna/sniper/optimize/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
+curl -fsSL https://raw.githubusercontent.com/<OWNER>/<REPO>/<BRANCH>/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
 chmod +x multi-ip-squid-setup.sh
 sudo ./multi-ip-squid-setup.sh
 ```
 
 **Private Repository (using GitHub Personal Access Token):**
 ```bash
-curl -H "Authorization: token YOUR_GITHUB_TOKEN" -fsSL https://raw.githubusercontent.com/pakkna/sniper/optimize/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
+curl -H "Authorization: token <YOUR_GITHUB_TOKEN>" -fsSL https://raw.githubusercontent.com/<OWNER>/<REPO>/<BRANCH>/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
 chmod +x multi-ip-squid-setup.sh
 sudo ./multi-ip-squid-setup.sh
 ```
@@ -47,8 +47,8 @@ sudo ./multi-ip-squid-setup.sh
 ### Option B: Clone Repository & Run
 
 ```bash
-git clone -b optimize https://github.com/pakkna/sniper.git /tmp/sniper-proxy
-cd /tmp/sniper-proxy
+git clone -b <BRANCH> https://github.com/<OWNER>/<REPO>.git /tmp/proxy-setup
+cd /tmp/proxy-setup
 chmod +x multi-ip-squid-setup.sh
 sudo ./multi-ip-squid-setup.sh
 ```
@@ -79,4 +79,3 @@ sudo systemctl restart squid
 # Check Squid configuration syntax
 sudo squid -k parse
 ```
-
