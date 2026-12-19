@@ -1,73 +1,67 @@
-# Multi-IP Squid HTTP Proxy Setup Guide
+# Multi-IP Squid HTTP Proxy Setup
 
-High-performance multi-IP Squid proxy installer for **Ubuntu 24.04 (Squid 6.x)** using `multi-ip-squid-setup.sh`.
+High-performance multi-IP Squid proxy installer for **Ubuntu 24.04 (Squid 6.x)**.
 
 ## Features
-- Auto-detects all global IPv4 addresses on the server (default up to 15 proxies, starting at port `6154`).
+- Auto-detects all global IPv4 addresses on the server (up to 15 proxies, starting at port `6154`).
 - 1 dedicated port per outgoing IP (`tcp_outgoing_address`).
-- Dynamic interactive **Username & Password** prompt (or CLI/env override).
-- Browser-like **5-minute (`300s`) timeouts** (`forward_timeout`, `read_timeout`, `request_timeout`, `pconn_timeout`) for slow/busy requests.
+- Dynamic **Username & Password** (interactive prompt or pre-defined via command line / env).
+- Browser-like **5-minute (`300s`) timeouts** (`forward_timeout`, `read_timeout`, `request_timeout`, `pconn_timeout`) for slow/busy connections.
 - High concurrency (`NOFILE_LIMIT=65536`, `auth_param basic children 40`).
 - Zero disk logging & zero cache for maximum speed.
 
 ---
 
-## 1. Push Script to Your Git Repository
+## 1. Direct Install (Interactive — Asks Username & Password)
+
+Run on your Ubuntu 24.04 VPS as `root`:
 
 ```bash
-git add multi-ip-squid-setup.sh PROXY_SETUP_README.md
-git commit -m "Add dynamic multi-ip squid proxy setup script"
-git push origin <BRANCH>
-```
-
----
-
-## 2. Install & Run on a New Proxy VPS (Ubuntu 24.04)
-
-### Option A: Download Single Script via `curl` (Recommended)
-
-**Public Repository:**
-```bash
-curl -fsSL https://raw.githubusercontent.com/<OWNER>/<REPO>/<BRANCH>/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
+curl -fsSL https://raw.githubusercontent.com/pakkna/multiProxySetup/main/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
 chmod +x multi-ip-squid-setup.sh
 sudo ./multi-ip-squid-setup.sh
 ```
 
-**Private Repository (using GitHub Personal Access Token):**
-```bash
-curl -H "Authorization: token <YOUR_GITHUB_TOKEN>" -fsSL https://raw.githubusercontent.com/<OWNER>/<REPO>/<BRANCH>/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
-chmod +x multi-ip-squid-setup.sh
-sudo ./multi-ip-squid-setup.sh
-```
-
-> **Note:** Do not pipe directly with `curl ... | bash` because the script asks for your proxy username and password interactively. Save it with `-o` first and then run `sudo ./multi-ip-squid-setup.sh`.
+> The script will prompt you to enter `Username` and `Password`.
 
 ---
 
-### Option B: Clone Repository & Run
+## 2. Direct Install with Username & Password Pre-Defined
+
+### Method A: One-Line Command (Arguments)
+Replace `myuser` and `mypass` with your desired proxy credentials:
 
 ```bash
-git clone -b <BRANCH> https://github.com/<OWNER>/<REPO>.git /tmp/proxy-setup
-cd /tmp/proxy-setup
+curl -fsSL https://raw.githubusercontent.com/pakkna/multiProxySetup/main/multi-ip-squid-setup.sh | sudo bash -s -- myuser mypass
+```
+
+### Method B: Using Environment Variables
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/pakkna/multiProxySetup/main/multi-ip-squid-setup.sh -o multi-ip-squid-setup.sh
 chmod +x multi-ip-squid-setup.sh
-sudo ./multi-ip-squid-setup.sh
-```
-
----
-
-### Option C: Non-Interactive (Pass Credentials Directly)
-
-```bash
-sudo ./multi-ip-squid-setup.sh myuser mypass
-```
-Or via environment variables:
-```bash
 sudo SQUID_USER=myuser SQUID_PASS=mypass ./multi-ip-squid-setup.sh
 ```
 
 ---
 
-## 3. Useful Maintenance Commands
+## 3. Install via `git clone`
+
+```bash
+git clone https://github.com/pakkna/multiProxySetup.git
+cd multiProxySetup
+chmod +x multi-ip-squid-setup.sh
+sudo ./multi-ip-squid-setup.sh
+```
+
+Or with pre-defined username & password:
+```bash
+sudo ./multi-ip-squid-setup.sh myuser mypass
+```
+
+---
+
+## 4. Useful Maintenance Commands
 
 ```bash
 # Check Squid service status
